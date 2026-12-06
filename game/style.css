@@ -1,0 +1,114 @@
+/* The Last Lantern of Emberwick — painted dusk adventure, warm lamplight UI. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #141021; }
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #f5e9c8;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+#stage {
+  position: relative;
+  width: min(100vw, 1280px);
+  aspect-ratio: 1280 / 800;
+  max-height: 100vh;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(0,0,0,.8);
+  background: #1c1533;
+}
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+#titlebar {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; gap: 18px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, rgba(10,6,24,.85), rgba(10,6,24,0));
+  font-size: 17px; pointer-events: none;
+}
+#gametitle { font-weight: bold; letter-spacing: .5px; color: #ffd98a; text-shadow: 0 2px 6px #000; }
+#objective { color: #e8d9ae; font-style: italic; text-shadow: 0 2px 6px #000; }
+#topbuttons { margin-left: auto; display: flex; gap: 8px; pointer-events: auto; }
+#topbuttons button, #againbtn, #closehelp {
+  font-family: inherit; cursor: pointer;
+  background: #3a2b5c; color: #ffe9a8; border: 1px solid #8a6fd0;
+  border-radius: 8px; padding: 5px 11px; font-size: 15px;
+}
+#topbuttons button:hover, #againbtn:hover, #closehelp:hover { background: #57418a; }
+
+#hoverlabel {
+  position: absolute; pointer-events: none; z-index: 5;
+  background: rgba(20,12,40,.92); color: #ffe9a8;
+  border: 1px solid #c9a24d; border-radius: 6px;
+  padding: 4px 10px; font-size: 15px; font-style: italic;
+  transform: translate(-50%, -130%); white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0,0,0,.6);
+}
+
+#dialogue {
+  position: absolute; left: 16px; bottom: 96px; width: 700px; min-height: 74px;
+  background: linear-gradient(180deg, rgba(28,18,52,.94), rgba(18,11,36,.94));
+  border: 2px solid #c9a24d; border-radius: 12px;
+  padding: 12px 16px 12px 18px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.55);
+  cursor: pointer;
+}
+#speaker {
+  display: block; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+  color: #ffb84d; margin-bottom: 3px;
+}
+#line { font-size: 19px; line-height: 1.35; color: #fdf3d0; }
+#more { position: absolute; right: 12px; bottom: 8px; color: #ffd98a; animation: bob 1.2s ease-in-out infinite; }
+#more.hidden { visibility: hidden; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+
+#inventory {
+  position: absolute; left: 16px; right: 16px; bottom: 14px; height: 68px;
+  display: flex; align-items: center; gap: 12px;
+  background: linear-gradient(180deg, rgba(28,18,52,.94), rgba(18,11,36,.94));
+  border: 2px solid #8a6fd0; border-radius: 12px;
+  padding: 8px 14px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.55);
+}
+#invlabel { font-size: 15px; color: #d9c6ff; white-space: nowrap; }
+#slots { display: flex; gap: 8px; }
+.slot {
+  width: 50px; height: 50px; border-radius: 10px;
+  border: 2px solid #6d5a9e; background: rgba(0,0,0,.35);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; position: relative; user-select: none;
+}
+.slot .icon { font-size: 26px; line-height: 1; }
+.slot .name { font-size: 9.5px; color: #cfc0ee; margin-top: 2px; text-align: center; line-height: 1.05; }
+.slot.empty { border-style: dashed; opacity: .45; cursor: default; }
+.slot.selected { border-color: #ffd24d; background: rgba(255,210,77,.22); box-shadow: 0 0 12px rgba(255,210,77,.7); }
+.slot:hover:not(.empty) { border-color: #ffd24d; }
+.slot .key { position: absolute; top: 1px; left: 4px; font-size: 9px; color: #9d8cc9; }
+#invhint { margin-left: auto; font-size: 13px; font-style: italic; color: #b9a8dd; text-align: right; max-width: 300px; }
+
+#winbanner {
+  position: absolute; inset: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: flex-start;
+  padding-left: 48px;
+  background: rgba(12,6,28,0.30);
+}
+#help {
+  position: absolute; inset: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(12,6,28,.55);
+}
+#wininner, #helpinner {
+  width: 560px; max-width: 86%;
+  background: linear-gradient(180deg, #2c1f4e, #1a1132);
+  border: 3px solid #ffd24d; border-radius: 16px;
+  padding: 26px 30px; text-align: center;
+  box-shadow: 0 0 50px rgba(255,190,60,.45), 0 10px 40px rgba(0,0,0,.7);
+}
+#wintitle { font-size: 30px; color: #ffd24d; margin-bottom: 10px; }
+#wintext { font-size: 18px; line-height: 1.5; color: #f5e9c8; margin-bottom: 12px; }
+#winscore { font-size: 15px; color: #d9c6ff; margin-bottom: 16px; font-style: italic; }
+#againbtn, #closehelp { font-size: 17px; padding: 9px 22px; }
+#helpinner { text-align: left; }
+#helpinner b { color: #ffd98a; }
+#helpinner p { margin: 10px 0; font-size: 16px; line-height: 1.5; }
+#helpinner button { display: block; margin: 14px auto 0; }
+[hidden] { display: none !important; }

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Lantern of Emberwick — a point &amp; click adventure</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1280" height="800"></canvas>
+
+  <div id="titlebar">
+    <span id="gametitle">🏮 The Last Lantern of Emberwick</span>
+    <span id="objective">Relight the great lantern before the festival!</span>
+    <span id="topbuttons">
+      <button id="soundbtn" type="button" title="Sound on/off">🔊</button>
+      <button id="helpbtn" type="button" title="How to play">?</button>
+      <button id="restartbtn" type="button" title="Restart the story">↺</button>
+    </span>
+  </div>
+
+  <div id="hoverlabel" hidden></div>
+
+  <div id="dialogue" aria-live="polite">
+    <span id="speaker">Bram</span>
+    <span id="line"></span>
+    <span id="more">▼</span>
+  </div>
+
+  <div id="inventory" aria-label="Inventory">
+    <span id="invlabel">🎒 Satchel</span>
+    <div id="slots"></div>
+    <span id="invhint">Click an item, then click where to use it · 1–6 selects · Tab hops between places</span>
+  </div>
+
+  <div id="winbanner" hidden>
+    <div id="wininner">
+      <div id="wintitle">✨ The lantern burns bright! ✨</div>
+      <div id="wintext">Golden light spills across Emberwick and the festival begins.
+        Wren did it — with a wick, a little oil, and one brave spark.</div>
+      <div id="winscore"></div>
+      <button id="againbtn" type="button">Play again</button>
+    </div>
+  </div>
+
+  <div id="help" hidden>
+    <div id="helpinner">
+      <b>How to play</b>
+      <p>Click anywhere to walk there. Click a glowing spot to look, talk, take or use.
+      Pick an item in your satchel, then click the place to use it on.</p>
+      <p>Keys: <b>Tab</b> hop between spots · <b>Enter</b> use a spot ·
+      <b>1–6</b> pick an item · <b>Esc</b> put an item away · <b>M</b> sound.</p>
+      <p>Your goal: the great lantern is out. Find a wick, oil and a spark —
+      and mind what Bram says. He remembers everything.</p>
+      <button id="closehelp" type="button">Close</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
